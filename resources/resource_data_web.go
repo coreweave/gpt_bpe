@@ -1,3 +1,5 @@
+//go:build js || wasip1
+
 package resources
 
 // DO NOT EDIT. This file is auto-created by github.com/siongui/goef

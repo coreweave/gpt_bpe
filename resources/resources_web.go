@@ -1,9 +1,10 @@
+//go:build js || wasip1
+
 package resources
 
 import (
 	"bytes"
 	"errors"
-	"fmt"
 	"io"
 	"strings"
 )
@@ -30,8 +31,7 @@ func EmbeddedDirExists(path string) (bool, error) {
 			return true, nil
 		}
 	}
-	return false, errors.New(fmt.Sprintf("directory '%s' not found",
-		path))
+	return false, errors.New("Directory not found")
 }
 
 // FetchHTTP

@@ -238,19 +238,21 @@ func TestEncodeText1(t *testing.T) {
 	}()
 
 	begin := time.Now()
-	contexts, tokErr := textsTokenizer.TokenizeTexts(reader, "./test", enc)
+	contexts, _, tokErr := textsTokenizer.TokenizeTexts(reader, "./test", enc)
 	if tokErr != nil {
 		log.Fatal("Error tokenizing texts: ", tokErr)
 	}
 
 	total, writeErr := WriteContexts(
 		outputFile,
+		strings.ReplaceAll(outputFile, ".chunk", ".index"),
 		contexts,
 		enc,
 		sampling,
 		false,
 		false,
 		false,
+		nil,
 	)
 	if writeErr != nil {
 		log.Fatal("Error writing contexts: ", writeErr)
@@ -314,7 +316,7 @@ func TestSampling50(t *testing.T) {
 		log.Fatal(err)
 	} else {
 		begin := time.Now()
-		contexts, tokErr := textsTokenizer.TokenizeTexts(
+		contexts, _, tokErr := textsTokenizer.TokenizeTexts(
 			texts, "./test", enc,
 		)
 		if tokErr != nil {
@@ -325,12 +327,14 @@ func TestSampling50(t *testing.T) {
 
 		total, writeErr := WriteContexts(
 			outputFile,
+			strings.ReplaceAll(outputFile, ".chunk", ".index"),
 			contexts,
 			enc,
 			sampling,
 			false,
 			false,
 			false,
+			nil,
 		)
 		all1 += total
 		if writeErr != nil {
@@ -370,7 +374,7 @@ func TestSampling50(t *testing.T) {
 		log.Fatal(err)
 	} else {
 		begin := time.Now()
-		contexts, tokErr := textsTokenizer.TokenizeTexts(
+		contexts, _, tokErr := textsTokenizer.TokenizeTexts(
 			texts2, "./test", enc,
 		)
 		if tokErr != nil {
@@ -380,12 +384,14 @@ func TestSampling50(t *testing.T) {
 
 		total2, writeErr := WriteContexts(
 			outputFile,
+			strings.ReplaceAll(outputFile, ".chunk", ".index"),
 			contexts,
 			enc,
 			sampling,
 			reorderPaths == "shuffle",
 			false,
 			false,
+			nil,
 		)
 		all2 += total2
 		if writeErr != nil {
@@ -443,7 +449,7 @@ func TestShuffle(t *testing.T) {
 		log.Fatal(err)
 	} else {
 		begin := time.Now()
-		contexts, tokErr := textsTokenizer.TokenizeTexts(
+		contexts, _, tokErr := textsTokenizer.TokenizeTexts(
 			texts, "./test", enc,
 		)
 		if tokErr != nil {
@@ -453,12 +459,14 @@ func TestShuffle(t *testing.T) {
 
 		total, writeErr := WriteContexts(
 			outputFile,
+			strings.ReplaceAll(outputFile, ".chunk", ".index"),
 			contexts,
 			enc,
 			sampling,
 			false,
 			false,
 			false,
+			nil,
 		)
 		all1 += total
 		if writeErr != nil {
@@ -497,7 +505,7 @@ func TestShuffle(t *testing.T) {
 		log.Fatal(err)
 	} else {
 		begin := time.Now()
-		contexts2, tokErr := textsTokenizer.TokenizeTexts(
+		contexts2, _, tokErr := textsTokenizer.TokenizeTexts(
 			texts2, "./test", enc2,
 		)
 		if tokErr != nil {
@@ -507,12 +515,14 @@ func TestShuffle(t *testing.T) {
 
 		total2, writeErr := WriteContexts(
 			outputFile,
+			strings.ReplaceAll(outputFile, ".chunk", ".index"),
 			contexts2,
 			enc2,
 			sampling,
 			true,
 			false,
 			false,
+			nil,
 		)
 		all2 += total2
 		if writeErr != nil {
@@ -769,7 +779,7 @@ func TestUInt16WithNoEnforce(t *testing.T) {
 		log.Fatal(err)
 	} else {
 		begin := time.Now()
-		contexts, tokErr := textsTokenizer.TokenizeTexts(
+		contexts, _, tokErr := textsTokenizer.TokenizeTexts(
 			texts, "./test", enc,
 		)
 		if tokErr != nil {
@@ -778,12 +788,14 @@ func TestUInt16WithNoEnforce(t *testing.T) {
 
 		total, writeErr := WriteContexts(
 			outputFile,
+			"",
 			contexts,
 			enc,
 			sampling,
 			false,
 			false,
 			false,
+			nil,
 		)
 		if writeErr != nil {
 			log.Fatal(writeErr)
@@ -868,7 +880,7 @@ func TestUInt16WithEnforce(t *testing.T) {
 		log.Fatal(err)
 	} else {
 		begin := time.Now()
-		contexts, tokErr := textsTokenizer.TokenizeTexts(
+		contexts, _, tokErr := textsTokenizer.TokenizeTexts(
 			texts, "./test", enc,
 		)
 		if tokErr != nil {
@@ -877,12 +889,14 @@ func TestUInt16WithEnforce(t *testing.T) {
 
 		total, writeErr := WriteContexts(
 			outputFile,
+			"",
 			contexts,
 			enc,
 			sampling,
 			false,
 			true,
 			false,
+			nil,
 		)
 		if writeErr != nil {
 			log.Fatal(writeErr)
